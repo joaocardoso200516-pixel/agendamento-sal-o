@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento</title>
+    <style>
+        /* Aqui é a mágica para o visual ficar bonito */
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #e5ddd5; /* Cor de fundo que lembra o WhatsApp */
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            width: 100%; 
+            max-width: 380px; 
+        }
+        h1 { color: #075e54; text-align: center; font-size: 24px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #333; font-weight: 500; }
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background: #25d366; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 18px; 
+            font-weight: bold;
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        button:hover { background: #128c7e; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Agendar Horário</h1>
+        
+        <form id="agendamentoForm">
+            <div class="form-group">
+                <label>Seu Nome:</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="form-group">
+                <label>Seu WhatsApp:</label>
+                <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required>
+            </div>
+
+            <div class="form-group">
+                <label>Serviço:</label>
+                <select id="servico">
+                    <option value="Corte de Cabelo">Corte de Cabelo</option>
+                    <option value="Manicure">Manicure</option>
+                    <option value="Depilação">Depilação</option>
+                </select>
+            </div>
+
+            <button type="button" onclick="enviarWhatsApp()">Confirmar Agendamento</button>
+        </form>
+    </div>
+
+    <script>
+        function enviarWhatsApp() {
+            var nome = document.getElementById('nome').value;
+            var telCliente = document.getElementById('whatsapp').value;
+            var servico = document.getElementById('servico').value;
+
+            if (nome == "" || telCliente == "") {
+                alert("Por favor, preencha o nome e o seu telefone!");
+                return;
+            }
+
+            // AQUI ESTÁ O SEU NÚMERO (Verifique se falta um 9 antes do 8381)
+            // Se o seu número for (99) 98381-864x, coloque o 9 extra ali embaixo:
+            var meuNumero = "5567998381864"; 
+
+            var mensagem = "Olá! Sou " + nome + ". Gostaria de agendar: " + servico + ". Meu contato: " + telCliente;
+            
+            // O comando 'encodeURIComponent' serve para o WhatsApp entender os espaços e acentos
+            var link = "https://api.whatsapp.com/send?phone=" + meuNumero + "&text=" + encodeURIComponent(mensagem);
+            
+            window.open(link, '_blank');
+        }
+    </script>
+
+</body>
+</html>
